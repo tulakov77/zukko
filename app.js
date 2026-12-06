@@ -3,7 +3,8 @@
   'use strict';
 
   var P = self.ZukkoParser;
-  var VERSION = '1.0.0';
+  var VERSION = '1.0.1';
+  var AUTHOR = 'Toʻlakov Ulugʻbek';
   var DAY = 86400000;
   var BOX_DAYS = [0, 1, 3, 7, 14, 30];
   var TABS = ['home', 'stats', 'settings'];
@@ -781,8 +782,9 @@
       '<li><button data-act="backup">Zaxira nusxani faylga saqlash</button></li>' +
       '<li><button data-act="restore">Zaxira fayldan tiklash</button></li>' +
       (S.installEvt ? '<li><button data-act="install">Ilovani qurilmaga oʻrnatish</button></li>' : '') + '</ul>';
-    h += '<p class="about">Zukko ' + VERSION + '. Testlar va natijalar faqat shu qurilmada saqlanadi, hech qayerga yuborilmaydi. ' +
-      'Boshqa qurilmaga oʻtkazish uchun zaxira nusxadan foydalaning.</p>';
+    h += '<p class="about">Testlar va natijalar faqat shu qurilmada saqlanadi, hech qayerga yuborilmaydi. ' +
+      'Boshqa qurilmaga oʻtkazish uchun zaxira nusxadan foydalaning.</p>' +
+      '<p class="about">Zukko ' + VERSION + '<br>Dasturchi: ' + AUTHOR + '</p>';
     return h;
   };
 
