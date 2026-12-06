@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zukko: testlar va imtihonlar</title>
+<meta name="description" content="Test tuzing, mashq qiling, imtihon topshiring va kartochkalar bilan yodlang. Internetsiz ishlaydi.">
+<meta name="theme-color" content="#F4F6FA">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="app" tabindex="-1"></main>
+<nav id="nav" aria-label="Asosiy boʻlimlar" hidden>
+  <button data-act="tab" data-tab="home">Testlar</button>
+  <button data-act="tab" data-tab="stats">Statistika</button>
+  <button data-act="tab" data-tab="settings">Sozlamalar</button>
+</nav>
+<div id="toast" role="status" aria-live="polite"></div>
+<input type="file" id="file" hidden>
+<noscript><p style="padding:2rem">Zukko ishlashi uchun brauzerda JavaScript yoqilgan boʻlishi kerak.</p></noscript>
+<script src="parser.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
