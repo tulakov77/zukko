@@ -3,7 +3,7 @@
   'use strict';
 
   var P = self.ZukkoParser;
-  var VERSION = '1.0.1';
+  var VERSION = '1.0.2';
   var AUTHOR = 'Toʻlakov Ulugʻbek';
   var DAY = 86400000;
   var BOX_DAYS = [0, 1, 3, 7, 14, 30];
@@ -1047,6 +1047,9 @@
       S.attempts = r[2] || [];
       S.set = Object.assign({}, DEF, r[3] || {});
       applySet();
+      // Sahifa yangilanganda oʻsha boʻlimda qolish (test va tahrir oynasidan tashqari)
+      var st = history.state;
+      if (st && st.name && ['quiz', 'cards', 'result', 'editor'].indexOf(st.name) < 0) S.view = { name: st.name, p: st.p || {} };
       syncState();
       render();
       if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {});
@@ -1055,6 +1058,14 @@
       app.innerHTML = '<section class="empty"><h2>Xotira ochilmadi</h2><p>Brauzer bu sahifaga maʼlumot saqlashga ruxsat bermadi. Maxfiy (inkognito) rejimdan chiqing yoki boshqa brauzerda oching.</p></section>';
     });
     if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+      // Yangi versiya oʻrnatilsa, sahifa oʻzi yangilanadi (test yoki tahrir paytida emas)
+      var hadSW = !!navigator.serviceWorker.controller, reloading = false;
+      navigator.serviceWorker.addEventListener('controllerchange', function () {
+        if (!hadSW || reloading) return;
+        if (S.ses || S.view.name === 'editor') { toast('Yangi versiya tayyor. Ilova qayta ochilganda yangilanadi.'); return; }
+        reloading = true;
+        location.reload();
+      });
       navigator.serviceWorker.register('sw.js').catch(function (e) { console.warn('SW:', e); });
     }
   }
