@@ -1,0 +1,28 @@
+? Oʻzbekiston poytaxti qaysi shahar?
++ Toshkent
+- Samarqand
+- Buxoro
+- Namangan
+
+? Oʻzbekiston nechta davlat bilan chegaradosh?
++ 5
+- 4
+- 6
+- 7
+! Qozogʻiston, Qirgʻiziston, Tojikiston, Afgʻoniston va Turkmaniston.
+
+? Quyidagi shaharlarning qaysilari Oʻzbekistondagi viloyat markazi?
++ Termiz
++ Guliston
+- Xoʻjand
+- Turkmanobod
+
+? Registon maydoni qaysi shaharda joylashgan?
++ Samarqand
+- Buxoro
+- Xiva
+- Qoʻqon
+! Registon ansambli uchta madrasadan iborat: Ulugʻbek, Sherdor va Tillakori.
+
+? Oʻzbekiston mustaqilligi qaysi yili eʼlon qilingan? Yilni raqam bilan yozing.
++ 1991

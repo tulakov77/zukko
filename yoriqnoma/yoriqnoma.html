@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Zukko: oʻrnatish yoʻriqnomasi</title>
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    position: relative; width: 210mm; height: 297mm; padding: 16mm 17mm 13mm; overflow: hidden;
+    font: 10.6pt/1.42 "Segoe UI", system-ui, sans-serif; color: #18202F; background: #fff;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  h1, h2, p, ol, ul { margin: 0; padding: 0; }
+  .serif { font-family: Georgia, "Noto Serif", "Times New Roman", serif; }
+
+  .head { display: grid; grid-template-columns: 1fr 52mm; gap: 10mm; align-items: start; }
+  .brand { display: flex; align-items: center; gap: 4mm; }
+  .brand svg { width: 15mm; height: 15mm; flex: none; }
+  .brand span { font: 800 30pt/1 Georgia, serif; color: #2440B3; letter-spacing: -.02em; }
+  h1 { margin-top: 7mm; font: 700 21pt/1.18 Georgia, serif; max-width: 105mm; }
+  h1 mark {
+    color: inherit; padding: 0 .12em;
+    background: linear-gradient(101deg, transparent .15em, #FFE55C .4em, #FFE55C calc(100% - .4em), transparent calc(100% - .15em));
+    -webkit-box-decoration-break: clone; box-decoration-break: clone;
+  }
+  .lead { margin-top: 4mm; max-width: 108mm; color: #45505F; }
+  .qr { text-align: center; }
+  .qr img { display: block; width: 52mm; height: 52mm; border: 1.2pt solid #18202F; }
+  .qr b { display: block; margin-top: 2.2mm; font-size: 11pt; white-space: nowrap; }
+  .qr small { display: block; font-size: 8.6pt; color: #5B6678; }
+
+  h2 { margin: 7.5mm 0 2mm; padding-bottom: 1.6mm; border-bottom: 1.2pt solid #2440B3; font: 700 13pt/1.2 Georgia, serif; color: #2440B3; }
+  ol.steps { list-style: none; counter-reset: s; }
+  ol.steps li { counter-increment: s; position: relative; padding: 1.7mm 0 1.7mm 9mm; border-bottom: .5pt solid #D6DDE9; }
+  ol.steps li::before {
+    content: counter(s); position: absolute; left: 0; top: 1.5mm; width: 5.6mm; height: 5.6mm; border-radius: 50%;
+    background: #2440B3; color: #fff; font-weight: 700; font-size: 9.5pt; line-height: 5.6mm; text-align: center;
+  }
+  ol.steps li span { display: block; color: #45505F; font-size: 9.8pt; }
+  b.k { font-weight: 650; }
+
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 9mm; }
+  .modes li { list-style: none; display: grid; grid-template-columns: 27mm 1fr; padding: 1.5mm 0; border-bottom: .5pt solid #D6DDE9; }
+  pre {
+    margin: 0; padding: 3mm 4mm; border-left: 2.2pt solid #2440B3; background: #EEF2FC;
+    font: 9.6pt/1.5 Consolas, "Courier New", monospace; white-space: pre-wrap;
+  }
+  .keys { margin-top: 2.2mm; font-size: 9.6pt; color: #45505F; }
+  .keys code { font: 700 10pt Consolas, monospace; color: #18202F; }
+  .foot { position: absolute; left: 17mm; right: 17mm; bottom: 11mm; padding-top: 2.5mm; border-top: .5pt solid #D6DDE9; font-size: 9pt; color: #5B6678; }
+</style>
+</head>
+<body>
+  <div class="head">
+    <div>
+      <div class="brand">
+        <svg viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#2440B3"/><path d="M150 128H362V176L226 336H362V384H150V336L286 176H150Z" fill="#FFE55C"/></svg>
+        <span>Zukko</span>
+      </div>
+      <h1>Testlar va imtihonlar <mark>telefoningizda, internetsiz</mark></h1>
+      <p class="lead">Zukko testni mashq qilish, imtihon topshirib koʻrish va savollarni kartochkalar bilan yodlash uchun moʻljallangan. Bepul, roʻyxatdan oʻtish kerak emas.</p>
+    </div>
+    <div class="qr">
+      <img src="qr.svg" alt="QR kod: tulakov77.github.io/zukko">
+      <b>tulakov77.github.io/zukko</b>
+      <small>kamera bilan skanerlang</small>
+    </div>
+  </div>
+
+  <h2>Ilovani oʻrnatish</h2>
+  <ol class="steps">
+    <li>QR kodni telefon kamerasi bilan skanerlang yoki brauzerda <b class="k">tulakov77.github.io/zukko</b> manzilini oching.</li>
+    <li><b class="k">Android (Chrome):</b> yuqoridagi ⋮ menyusidan «Ilovani oʻrnatish» yoki «Bosh ekranga qoʻshish»ni tanlang.
+      <span><b class="k">iPhone (Safari):</b> pastdagi «Ulashish» tugmasini bosib, «Bosh ekranga qoʻshish» (На экран «Домой») bandini tanlang.</span></li>
+    <li>Bosh ekranda paydo boʻlgan «Zukko» belgisini oching. Shundan keyin ilova internetsiz ham ishlaydi.</li>
+  </ol>
+
+  <h2>Testni qoʻshish</h2>
+  <ol class="steps">
+    <li>Oʻqituvchi yuborgan test faylini (.txt yoki .docx) telefoningizga yuklab oling.</li>
+    <li>Zukko'da «Test qoʻshish» tugmasini, keyin «Fayldan ochish»ni bosing va shu faylni tanlang.</li>
+    <li>Test nomini tekshirib, «Saqlash»ni bosing. Test roʻyxatda paydo boʻladi, endi «Boshlash»ni bosish mumkin.</li>
+  </ol>
+
+  <div class="cols">
+    <div>
+      <h2>Uch rejim</h2>
+      <ul class="modes">
+        <li><b>Mashq</b><span>javob darhol tekshiriladi</span></li>
+        <li><b>Imtihon</b><span>natija faqat oxirida, vaqt chegarasi bilan</span></li>
+        <li><b>Kartochkalar</b><span>savolni eslang, oching, «Bilaman» yoki «Bilmayman»ni bosing</span></li>
+      </ul>
+      <p class="keys" style="margin-top:3mm">Natijadan keyin «Xatolar ustida ishlash» faqat xato qilingan savollarni qayta beradi.</p>
+    </div>
+    <div>
+      <h2>Test fayli qanday yoziladi</h2>
+<pre>? Oʻzbekiston poytaxti qaysi shahar?
++ Toshkent
+- Samarqand
+- Buxoro
+! Izoh (ixtiyoriy)</pre>
+      <p class="keys"><code>?</code> savol, <code>+</code> toʻgʻri javob, <code>-</code> notoʻgʻri javob. Savollar orasida boʻsh qator qoldiring. Tayyor misol: <b class="k">Namuna_test.txt</b> fayli.</p>
+    </div>
+  </div>
+
+  <p class="foot">Testlar va natijalar faqat sizning telefoningizda saqlanadi, hech qayerga yuborilmaydi. Ilova oʻchirilsa yoki brauzer maʼlumotlari tozalansa, ular ham oʻchadi: kerakli testlarning faylini saqlab qoʻying.</p>
+</body>
+</html>
