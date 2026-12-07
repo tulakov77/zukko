@@ -3,7 +3,7 @@
   'use strict';
 
   var P = self.ZukkoParser;
-  var VERSION = '1.0.2';
+  var VERSION = '1.1.0';
   var AUTHOR = 'Toʻlakov Ulugʻbek';
   var DAY = 86400000;
   var BOX_DAYS = [0, 1, 3, 7, 14, 30];
@@ -339,6 +339,15 @@
     });
     return out.join('\n');
   }
+  // Hujjatda test jadvali boʻlsa, savollar jadvaldan olinadi, aks holda butun matn
+  function docxBody(xml) {
+    var tb = P.docxTables(xml);
+    if (!tb) return xmlToText(xml);
+    var msg = 'Jadvaldan ' + tb.count + ' ta savol olindi.';
+    if (tb.nokey) msg += ' ' + tb.nokey + ' tasida toʻgʻri javob topilmadi: uni «+» bilan belgilang.';
+    toast(msg);
+    return tb.text;
+  }
   function docxText(buf) {
     var u8 = new Uint8Array(buf), dv = new DataView(buf), e = u8.length - 22;
     while (e >= 0 && dv.getUint32(e, true) !== 0x06054b50) e--;
@@ -352,10 +361,10 @@
       if (name === 'word/document.xml') {
         var start = off + 30 + dv.getUint16(off + 26, true) + dv.getUint16(off + 28, true);
         var data = u8.subarray(start, start + csize);
-        if (method === 0) return Promise.resolve(xmlToText(dec.decode(data)));
+        if (method === 0) return Promise.resolve(docxBody(dec.decode(data)));
         if (typeof DecompressionStream === 'undefined') return Promise.reject(new Error('eski brauzer'));
         var stream = new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
-        return new Response(stream).text().then(xmlToText);
+        return new Response(stream).text().then(docxBody);
       }
       p += 46 + nlen + xlen + clen;
     }

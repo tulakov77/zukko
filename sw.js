@@ -2,7 +2,7 @@
    Har bir versiya oʻz keshiga ega: yangi sw.js oʻrnatilganda fayllar tarmoqdan yangidan olinadi,
    eski kesh oʻchiriladi va ochiq sahifa oʻzi yangilanadi (app.js dagi controllerchange).
    Versiyani oʻzgartirish: node tools/versiya.js 1.2.3 */
-var CACHE = 'zukko-1.0.2';
+var CACHE = 'zukko-1.1.0';
 var FILES = [
   './', 'index.html', 'styles.css', 'parser.js', 'app.js', 'manifest.webmanifest',
   'icons/icon.svg', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png'

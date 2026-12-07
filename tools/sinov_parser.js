@@ -83,5 +83,53 @@ t('norm: vergul', P.normAnswer('3,14') === P.normAnswer('3.14'));
 r = P.parse('');
 t('bosh', r.questions.length === 0 && r.warnings.length === 0);
 
+// 13. Word jadvali
+const run = (s, rPr) => '<w:r>' + (rPr ? '<w:rPr>' + rPr + '</w:rPr>' : '') + '<w:t xml:space="preserve">' + s + '</w:t></w:r>';
+const cell = (s, rPr) => '<w:tc><w:tcPr><w:tcW w:w="100"/></w:tcPr>' + String(s).split('\n').map(x => '<w:p>' + run(x, rPr) + '</w:p>').join('') + '</w:tc>';
+const row = cs => '<w:tr><w:trPr/>' + cs.map(c => Array.isArray(c) ? cell(c[0], c[1]) : cell(c)).join('') + '</w:tr>';
+const tbl = rs => '<w:tbl><w:tblPr/><w:tblGrid/>' + rs.map(row).join('') + '</w:tbl>';
+const doc = b => '<w:document><w:body><w:p>' + run('Sarlavha') + '</w:p>' + b + '</w:body></w:document>';
+const qs = x => P.parse(P.docxTables(doc(x)).text).questions;
+
+let d = P.docxTables(doc(tbl([['№', 'Savollar', "To'g'ri javob", 'Muqobil javob', 'Muqobil javob'],
+  ['1', 'Poytaxt?', '*Toshkent', 'Samarqand', 'Buxoro'], ['2', 'Daryo &amp; koʻl?', 'Amudaryo', 'Orol', 'Qora dengiz']])));
+let q = P.parse(d.text).questions;
+t('jadval: sarlavhali, 2 savol', d.count === 2 && d.nokey === 0 && q.length === 2, d);
+t('jadval: toʻgʻri ustun, * olib tashlandi', q[0].answers[0].ok && q[0].answers[0].t === 'Toshkent' && !q[0].answers[1].ok, q[0]);
+t('jadval: entity', q[1].q === 'Daryo & koʻl?', q[1].q);
+
+q = qs(tbl([['Тест топшириғи', 'Тўғри жавоб', 'Нотўғри жавоб', 'Нотўғри жавоб'], ['Савол?', 'Ҳа', 'Йўқ', 'Билмайман']]));
+t('jadval: kirill, «Нотўғри» toʻgʻri ustun emas', q.length === 1 && q[0].answers.filter(a => a.ok).length === 1 && q[0].answers[0].t === 'Ҳа', q);
+
+d = P.docxTables(doc(tbl([['Savol', 'A', 'B', 'C', 'Javob kaliti'], ['S1?', 'a1', 'b1', 'c1', 'B'], ['S2?', 'a2', 'b2', 'c2', 'F'], ['S3?', 'a3', 'b3', 'c3', '3)']])));
+q = P.parse(d.text).questions;
+t('jadval: harf kaliti', q.length === 2 && q[0].answers[1].ok && q[0].answers[1].t === 'b1' && q[1].answers[2].ok, q);
+t('jadval: yoʻq variant (F) kalit boʻlmaydi', d.nokey === 1 && d.badKey === 1, d);
+
+q = qs(tbl([['1', 'Rang?', 'Qizil', '# Koʻk', 'Yashil'], ['2', 'Son?', 'Bir', 'Ikki', '*Uch']]));
+t('jadval: sarlavhasiz, belgili', q.length === 2 && q[0].answers[1].ok && q[0].answers[1].t === 'Koʻk' && q[1].answers[2].ok, q);
+
+q = qs(tbl([[['Savol bir?', '<w:b/>'], 'x', ['y', '<w:b/>'], 'z'], [['Savol ikki?', '<w:b/>'], ['p', '<w:highlight w:val="yellow"/>'], 'q', 'r']]));
+t('jadval: ajratilgan javob (qalin, sariq)', q.length === 2 && q[0].answers[1].ok && q[1].answers[0].ok && q[0].answers.filter(a => a.ok).length === 1, q);
+
+q = qs(tbl([['S?', ['a', '<w:color w:val="FF0000"/>'], ['b', '<w:color w:val="0D0D0D"/>'], 'c'], ['T?', 'd', ['e', '<w:color w:val="C00000"/>'], 'f']]));
+t('jadval: qizil rang belgi, deyarli qora emas', q.length === 2 && q[0].answers[0].ok && !q[0].answers[1].ok && q[1].answers[1].ok, q);
+
+t('jadval: maʼlumot jadvali test emas', P.docxTables(doc(tbl([['Koʻrsatkich', '2021', '2022'], ['Daromad', '10', '12'], ['Xarajat', '9', '11']]))) === null);
+t('jadval: ikki ustunli glossariy test emas', P.docxTables(doc(tbl([['Atama', 'Taʼrif'], ['Soliq', 'Majburiy toʻlov']]))) === null);
+
+d = P.docxTables(doc(tbl([['Savol', '1-javob', '2-javob', '3-javob'], ['S?', 'a', 'b', 'c']])));
+r = P.parse(d.text);
+t('jadval: kalitsiz savol taxmin qilinmaydi', d.nokey === 1 && r.questions.length === 0 && r.skipped === 1 && r.warnings.length === 1, r);
+
+q = qs(tbl([['№', 'Savol', "To'g'ri javob", 'Muqobil'], ['1', 'Koʻp\nqatorli', 'Bir\nikki', 'Uch']]) + tbl([['Savol', "To'g'ri javob", 'Muqobil', 'Muqobil'], ['Ikkinchi?', 'ha', 'yoʻq', 'balki']]));
+t('jadval: koʻp qatorli katak va ikki jadval', q.length === 2 && q[0].q === 'Koʻp\nqatorli' && q[0].answers[0].t === 'Bir\nikki', q);
+
+const ichki = '<w:tc><w:p>' + run('Ichki') + '</w:p>' + tbl([['x', 'y']]) + '<w:p/></w:tc>';
+d = P.docxTables(doc('<w:tbl><w:tr>' + cell('Savol?') + ichki + cell('*Toʻgʻri') + cell('Xato') + '</w:tr><w:tr>' + cell('Yana?') + cell('a') + cell('*b') + cell('c') + '</w:tr></w:tbl>'));
+t('jadval: ichma-ich jadval qatorni buzmaydi', d && d.count === 2, d);
+
+t('jadval: jadvalsiz hujjat', P.docxTables(doc('<w:p>' + run('? S') + '</w:p>')) === null);
+
 console.log(bad ? `${bad} ta XATO, ${ok} ta o'tdi` : `Hammasi o'tdi: ${ok}`);
 process.exit(bad ? 1 : 0);
